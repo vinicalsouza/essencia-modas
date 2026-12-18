@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Essência Modas — site de demonstração de loja de roupas fictícia em São Roque-SP.">
+<title>Essência Modas — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f7f5f2;--surface:#ffffff;--surface2:#ece7df;--text:#211d19;--muted:#4f4a42;--accent:#8a2d1b;--btn-text:#ffffff;--border:#d6cec0;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#171412;--surface:#26221e;--surface2:#37312a;--text:#f5f0e8;--muted:#ddd5c6;--accent:#f2a488;--btn-text:#2a1006;--border:#5a5142;--header:#1f1b17;--shadow:0 4px 18px rgba(0,0,0,.45)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.container{width:min(1120px,92%);margin:0 auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--btn-text);padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:var(--btn-text);font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent);color:var(--btn-text);text-align:center;font-size:.88rem;padding:.45rem 1rem;font-weight:600}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;position:relative}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600;text-decoration:none}
+nav.main-nav a:hover{text-decoration:underline}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.35rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:var(--btn-text);padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem;text-decoration:none}
+.btn:hover{opacity:.92}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{font-size:1.12rem;margin-bottom:.35rem}
+.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:.6rem}
+.price{font-weight:800;color:var(--accent);font-size:1.1rem}
+.tag{display:inline-block;background:var(--surface2);color:var(--text);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;align-items:end}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select{padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem;min-width:200px}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.filter-btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--btn-text);border-color:var(--accent)}
+.sim{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.2rem}
+.result{background:var(--surface2);border-radius:12px;padding:1.1rem 1.3rem}
+.result p{margin-bottom:.3rem}
+.result .total{font-size:1.35rem;font-weight:800;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.step h3{margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.95rem}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.testimonial p{margin-bottom:.7rem}
+.testimonial .who{font-weight:700;color:var(--accent)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-grid address{font-style:normal;color:var(--muted)}
+.contact-img{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.12);aspect-ratio:4/3;object-fit:cover;width:100%}
+footer.site-footer{background:var(--header);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.4rem}
+.empty-msg{color:var(--muted);font-weight:600}
+@media (max-width:760px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none}nav.main-nav.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--header);border-bottom:1px solid var(--border);padding:1rem 4%}nav.main-nav ul{flex-direction:column;gap:.7rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="topbar">Site de demonstração • Portfólio — empresa fictícia, sem atendimento real</div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="#inicio">Essência <span>Modas</span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button>
+<nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+<ul>
+<li><a href="#colecao">Coleção</a></li>
+<li><a href="#simulador">Monte seu look</a></li>
+<li><a href="#como-funciona">Como funciona</a></li>
+<li><a href="#depoimentos">Depoimentos</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="conteudo">
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+<div>
+<h1>Roupa boa, do seu jeito, <em>sem sair de São Roque</em></h1>
+<p>Coleção feminina, masculina e acessórios com tamanhos do P ao GG, troca fácil em até 30 dias e parcelamento no cartão. Veja as peças, monte seu look e confira o valor antes de vir à loja.</p>
+<a class="btn" href="#simulador">Montar meu look</a>
+<a class="btn secondary" href="#colecao">Ver a coleção</a>
+</div>
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Araras de roupas coloridas dentro de uma loja de roupas" width="1200" height="900">
+</div>
+</section>
+<section id="colecao">
+<div class="container">
+<h2>Coleção em destaque</h2>
+<p class="section-sub">Busque pela peça ou filtre por categoria. Valores de referência de demonstração, para comparar antes de pedir atendimento.</p>
+<div class="toolbar">
+<div class="field">
+<label for="busca">Buscar peça</label>
+<input type="search" id="busca" placeholder="Ex.: vestido, camiseta, calça...">
+</div>
+</div>
+<div class="filters" role="group" aria-label="Filtrar por categoria">
+<button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+<button class="filter-btn" type="button" data-filter="feminino" aria-pressed="false">Feminino</button>
+<button class="filter-btn" type="button" data-filter="masculino" aria-pressed="false">Masculino</button>
+<button class="filter-btn" type="button" data-filter="basicos" aria-pressed="false">Básicos</button>
+<button class="filter-btn" type="button" data-filter="festa" aria-pressed="false">Festa</button>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-cat="feminino" data-name="vestido floral feminino verao">
+<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Vestido feminino em cabide em loja de roupas" width="1200" height="750">
+<div class="card-body"><span class="tag">Feminino</span><h3>Vestido Floral de Verão</h3><p>Tecido leve, modelagem solta e tamanhos do P ao GG. Troca fácil em até 30 dias.</p><p class="price">R$ 149,90</p></div>
+</article>
+<article class="card" data-cat="feminino" data-name="conjunto feminino elegante trabalho">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mulher vestindo conjunto elegante em ensaio de moda" width="1200" height="750">
+<div class="card-body"><span class="tag">Feminino</span><h3>Conjunto Elegante</h3><p>Peças coordenadas para trabalho e ocasiões especiais, com caimento confortável.</p><p class="price">R$ 229,90</p></div>
+</article>
+<article class="card" data-cat="masculino" data-name="camiseta masculina basica algodao">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Camiseta branca básica dobrada sobre mesa" width="1200" height="750">
+<div class="card-body"><span class="tag">Masculino</span><h3>Camiseta Básica de Algodão</h3><p>Malha de algodão, cores neutras e tamanhos do P ao GG. Kit com 3 tem desconto no simulador.</p><p class="price">R$ 59,90</p></div>
+</article>
+<article class="card" data-cat="masculino" data-name="camisa masculina casual estampada">
+<img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Camiseta masculina estampada pendurada em cabide" width="1200" height="750">
+<div class="card-body"><span class="tag">Masculino</span><h3>Camiseta Casual Estampada</h3><p>Estampas exclusivas da coleção, modelagem regular e tecido que não desbota fácil.</p><p class="price">R$ 79,90</p></div>
+</article>
+<article class="card" data-cat="basicos" data-name="camisetas basicas kit cores variadas">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Camisetas básicas de várias cores empilhadas" width="1200" height="750">
+<div class="card-body"><span class="tag">Básicos</span><h3>Kit Básicos — 3 Camisetas</h3><p>Três camisetas em cores combináveis, para montar a base de qualquer guarda-roupa.</p><p class="price">R$ 139,90</p></div>
+</article>
+<article class="card" data-cat="basicos" data-name="calca jeans basica unissex">
+<img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Roupas e calças penduradas em arara de loja" width="1200" height="750">
+<div class="card-body"><span class="tag">Básicos</span><h3>Calça Jeans Clássica</h3><p>Jeans resistente com elastano, numeração do 36 ao 48 e barra ajustada na loja.</p><p class="price">R$ 119,90</p></div>
+</article>
+<article class="card" data-cat="festa" data-name="vestido festa longo evento casamento">
+<img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Vestido de festa em modelo durante ensaio de moda" width="1200" height="750">
+<div class="card-body"><span class="tag">Festa</span><h3>Vestido de Festa Longo</h3><p>Para casamentos e formaturas, com provador amplo e ajustes simples inclusos.</p><p class="price">R$ 349,90</p></div>
+</article>
+<article class="card" data-cat="festa" data-name="look festa feminino saia blusa evento">
+<img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mulher com saia e blusa em look de festa" width="1200" height="750">
+<div class="card-body"><span class="tag">Festa</span><h3>Look Festa — Saia e Blusa</h3><p>Combinação pronta para eventos, vendida junta ou separada, do P ao GG.</p><p class="price">R$ 199,90</p></div>
+</article>
+</div>
+<p class="empty-msg" id="emptyMsg" hidden>Nenhuma peça encontrada para essa busca. Tente outro termo ou limpe o filtro.</p>
+</div>
+</section>
+<section id="simulador">
+<div class="container">
+<h2>Monte seu look</h2>
+<p class="section-sub">Escolha as peças, a quantidade e a forma de entrega. A estimativa aparece na hora, com parcelamento — sem compromisso.</p>
+<div class="sim">
+<form id="simForm">
+<div class="sim-grid">
+<div class="field">
+<label for="pecaPrincipal">Peça principal</label>
+<select id="pecaPrincipal">
+<option value="149.90">Vestido Floral — R$ 149,90</option>
+<option value="229.90" selected>Conjunto Elegante — R$ 229,90</option>
+<option value="119.90">Calça Jeans Clássica — R$ 119,90</option>
+<option value="349.90">Vestido de Festa Longo — R$ 349,90</option>
+</select>
+</div>
+<div class="field">
+<label for="quantidade">Quantidade</label>
+<input type="number" id="quantidade" min="1" max="10" step="1" value="1">
+</div>
+<div class="field">
+<label for="adicional">Peça adicional</label>
+<select id="adicional">
+<option value="0" selected>Nenhuma</option>
+<option value="59.90">Camiseta Básica — R$ 59,90</option>
+<option value="79.90">Camiseta Estampada — R$ 79,90</option>
+<option value="139.90">Kit 3 Camisetas — R$ 139,90</option>
+</select>
+</div>
+<div class="field">
+<label for="entrega">Entrega</label>
+<select id="entrega">
+<option value="0">Retirar na loja — grátis</option>
+<option value="12">Entrega em São Roque — R$ 12,00</option>
+<option value="22">Entrega na região — R$ 22,00</option>
+</select>
+</div>
+</div>
+<button class="btn" type="submit">Calcular estimativa</button>
+</form>
+<div class="result" id="resultado" aria-live="polite">
+<p>Preencha os dados e clique em <strong>Calcular estimativa</strong> para ver o valor estimado do seu look.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="como-funciona" aria-labelledby="titulo-como">
+<div class="container">
+<h2 id="titulo-como">Como funciona</h2>
+<p class="section-sub">Da escolha das peças à troca, em três passos simples.</p>
+<div class="steps">
+<div class="step"><h3>1. Escolha e monte</h3><p>Navegue pela coleção, filtre por categoria e monte seu look no simulador para saber o valor antes.</p></div>
+<div class="step"><h3>2. Prove na loja</h3><p>Provadores amplos, tamanhos do P ao GG e atendimento para ajudar a combinar as peças.</p></div>
+<div class="step"><h3>3. Troque sem dor de cabeça</h3><p>Não serviu ou não combinou? Troca fácil em até 30 dias, com a nota ou a etiqueta da peça.</p></div>
+</div>
+</div>
+</section>
+<section id="depoimentos" aria-labelledby="titulo-depoimentos">
+<div class="container">
+<h2 id="titulo-depoimentos">Quem compra, recomenda</h2>
+<p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+<div class="testimonials">
+<div class="testimonial"><p>“Montei o look pelo site, cheguei na loja e estava tudo separado no meu tamanho. Rapidinho.”</p><p class="who">Juliana M. — São Roque-SP</p></div>
+<div class="testimonial"><p>“Comprei o vestido de festa e o ajuste da barra já estava incluso. Ficou perfeito para a formatura.”</p><p class="who">Beatriz S. — Mairinque-SP</p></div>
+<div class="testimonial"><p>“Os básicos têm preço justo e a troca da calça por outro número foi sem burocracia nenhuma.”</p><p class="who">Rodrigo A. — São Roque-SP</p></div>
+</div>
+</div>
+</section>
+<section id="contato" aria-labelledby="titulo-contato">
+<div class="container contact-grid">
+<div>
+<h2 id="titulo-contato">Fale com a Essência Modas</h2>
+<p class="section-sub">Empresa fictícia, criada apenas para demonstração de portfólio.</p>
+<address>
+<p>Rua Rui Barbosa, 321 — Centro<br>São Roque-SP — CEP 18130-290 (endereço fictício)</p>
+<p>Telefone/WhatsApp: (11) 90000-9026 (fictício)<br>E-mail: contato@essenciamodas.example</p>
+<p>Horário: segunda a sábado, das 9h às 18h.</p>
+</address>
+</div>
+<div>
+<img class="contact-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cliente com sacolas de compras de roupas sorrindo" width="800" height="600">
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<p><strong>Essência Modas</strong> — site de demonstração criado para portfólio. Negócio, contatos e depoimentos são fictícios.</p>
+<p>Desenvolvido por Vinícius Almendanha de Souza — Analista de Suporte de TI e estudante de Sistemas para Internet (FATEC São Roque). HTML, CSS e JavaScript puros.</p>
+<p>Site criado por Vinícius Almendanha de Souza (Analista de Suporte de TI / FATEC Sistemas para Internet — HTML, JavaScript, Web Design).</p>
+<p>Imagens: Unsplash (uso livre). © 2026 Essência Modas — Demonstração.</p>
+</div>
+</footer>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<script>
+(function(){
+var menuBtn=document.getElementById('menuBtn');
+var nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',function(){
+var open=nav.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open?'true':'false');
+menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+});
+var filter='todos';
+var busca=document.getElementById('busca');
+var cards=Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+var emptyMsg=document.getElementById('emptyMsg');
+function apply(){
+var q=busca.value.trim().toLowerCase();
+var visible=0;
+cards.forEach(function(c){
+var okCat=(filter==='todos'||c.getAttribute('data-cat')===filter);
+var okQ=(!q||c.getAttribute('data-name').toLowerCase().indexOf(q)>-1);
+var show=okCat&&okQ;
+c.style.display=show?'':'none';
+if(show)visible++;
+});
+emptyMsg.hidden=visible>0;
+}
+document.querySelectorAll('.filter-btn').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.filter-btn').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+filter=b.getAttribute('data-filter');
+apply();
+});
+});
+busca.addEventListener('input',apply);
+var form=document.getElementById('simForm');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+var base=parseFloat(document.getElementById('pecaPrincipal').value);
+var qtd=parseInt(document.getElementById('quantidade').value,10)||1;
+var adicional=parseFloat(document.getElementById('adicional').value);
+var entrega=parseFloat(document.getElementById('entrega').value);
+var subtotal=base*qtd+adicional;
+var desconto=qtd>=3?subtotal*0.10:0;
+var total=subtotal-desconto+entrega;
+var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+document.getElementById('resultado').innerHTML='<p>Estimativa: <span class="total">'+fmt(total)+'</span></p><p>'+qtd+'x peça principal'+(adicional>0?' • peça adicional inclusa':'')+(desconto>0?' • desconto de 10% por levar 3+ peças: -'+fmt(desconto):'')+(entrega>0?' • entrega '+fmt(entrega):' • retirada gratuita na loja')+'</p><p>Ou em até 3x de '+fmt(total/3)+' sem juros no cartão. Valor de demonstração — confirme tamanhos e cores no atendimento.</p>';
+});
+})();
+</script>
+</body>
+</html>
